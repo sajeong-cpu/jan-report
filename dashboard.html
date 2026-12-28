@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1월 SNS 콘텐츠 미리보기</title>
+<style>
+/* 윔센터 1월 SNS 미리보기 공용 스타일. 규칙 설명: design_guide.md
+   외부 자원 없음. 프레임 안 크기는 cqw(프레임 폭의 %) 기준: 1cqw = 1080px 원본의 10.8px */
+
+:root {
+  --green-900: #1f2b22;
+  --green-700: #33442f;
+  --green-500: #4f6b45;
+  --lime-300: #cfe0ab;
+  --sage-100: #e6eedb;
+  --cream-50: #f7f6f0;
+  --white: #ffffff;
+  --ink: #1d241e;
+  --ink-sub: #5d665c;
+  --line: #dcdfd5;
+  --alert: #a4492f;
+
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--ink); background: #ecede8; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.5; }
+
+/* ── 보드(프레임 나열) ───────────────── */
+.board { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; padding: 24px; }
+.board figcaption { font-size: 13px; color: var(--ink-sub); margin-top: 8px; max-width: var(--w, 360px); }
+
+/* ── 프레임 ─────────────────────────── */
+.frame { container-type: inline-size; position: relative; width: var(--w, 360px); max-width: 100%; overflow: hidden; background: var(--cream-50); }
+.frame--45  { aspect-ratio: 4 / 5; }
+.frame--916 { aspect-ratio: 9 / 16; --w: 300px; background: var(--green-900); color: var(--white); }
+
+/* 배경 3종 */
+.bg-dark  { background: linear-gradient(170deg, var(--green-700), var(--green-900)); color: var(--white); }
+.bg-light { background: var(--cream-50); color: var(--ink); }
+.bg-photo { background: linear-gradient(160deg, #7d8a76, #3a463a 55%, #1b241d); color: var(--white); }
+.bg-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(12,18,13,.15) 30%, rgba(12,18,13,.78)); }
+.bg-photo > img.photo, .frame > img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-note { position: absolute; top: 34%; left: 0; right: 0; text-align: center; font-size: 2.8cqw; color: rgba(255,255,255,.7); }
+
+/* ── 캐러셀 4:5 ─────────────────────── */
+.pad { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 8cqw 8cqw 16cqw; }
+.pad--bottom { justify-content: flex-end; }
+.pad--center { justify-content: center; text-align: center; align-items: center; }
+
+.page { position: absolute; top: 3.5cqw; right: 4cqw; font-size: 2.4cqw; opacity: .65; z-index: 2; }
+.logo { position: absolute; left: 0; right: 0; bottom: 4.5cqw; text-align: center; font-family: var(--serif); line-height: 1.05; z-index: 2; }
+.logo b { display: block; font-size: 4cqw; letter-spacing: -.01em; }
+.logo small { display: block; font-size: 1.9cqw; letter-spacing: .04em; }
+
+.tag { align-self: flex-start; background: var(--sage-100); color: var(--green-900); font-size: 2.8cqw; font-weight: 700; padding: 1.2cqw 3.2cqw; margin-bottom: 3.5cqw; }
+.pad--center .tag { align-self: center; }
+.kicker { font-size: 3.7cqw; font-weight: 500; margin-bottom: 1.6cqw; opacity: .85; }
+.display { font-size: 8.6cqw; font-weight: 800; line-height: 1.24; letter-spacing: -.02em; }
+.title { font-size: 6.6cqw; font-weight: 800; line-height: 1.28; letter-spacing: -.02em; }
+.hl { color: var(--lime-300); }
+.bg-light .hl { color: var(--green-500); }
+.text { font-size: 3.7cqw; line-height: 1.6; margin-top: 4cqw; }
+.text b { font-weight: 800; }
+.fine { font-size: 2.4cqw; line-height: 1.5; opacity: .7; margin-top: 2.4cqw; }
+.stat { font-size: 14cqw; font-weight: 800; color: var(--lime-300); line-height: 1.1; margin-top: auto; border-top: .3cqw solid currentColor; padding-top: 3cqw; }
+.bg-light .stat { color: var(--green-500); }
+
+/* 흰 메모 상자(표지 보조 문구) */
+.memo { align-self: flex-end; background: var(--white); color: var(--ink); font-size: 2.9cqw; text-align: center; padding: 2.4cqw 3.2cqw; margin-bottom: 7cqw; }
+
+/* 번호 목록 / 체크리스트 */
+.list { list-style: none; margin-top: 5cqw; display: grid; gap: 2cqw; text-align: left; counter-reset: n; width: 100%; }
+.list li { counter-increment: n; display: grid; grid-template-columns: 8cqw 1fr; align-items: center; background: var(--cream-50); color: var(--ink); border-left: .9cqw solid var(--lime-300); padding: 2.8cqw 3cqw; font-size: 3.7cqw; font-weight: 700; line-height: 1.35; }
+.bg-light .list li { background: var(--white); border-left-color: var(--green-500); }
+.list li::before { content: "0" counter(n); color: var(--green-500); font-size: 3.2cqw; font-weight: 800; }
+.list li small { grid-column: 2; font-size: 2.7cqw; font-weight: 400; color: var(--ink-sub); margin-top: .6cqw; }
+.list--check li::before { content: "☐"; font-size: 4cqw; }
+
+/* 요약·주의 상자 */
+.note { background: var(--sage-100); color: var(--green-900); font-size: 3.1cqw; line-height: 1.55; padding: 3cqw 3.6cqw; margin-top: 4cqw; text-align: left; }
+.note--push { margin-top: auto; }
+
+/* 마무리 장 CTA */
+.cta { margin-top: 6cqw; border: .35cqw solid var(--lime-300); border-radius: 99cqw; padding: 2.4cqw 6cqw; font-size: 3.7cqw; font-weight: 800; }
+
+/* ── 릴스 9:16 ──────────────────────── */
+/* 안전 영역: 상 12cqw / 하 38cqw / 우 15cqw 에는 핵심 글자를 두지 않음 */
+.reel-title { position: absolute; top: 17cqw; left: 6cqw; right: 6cqw; text-align: center; font-size: 7.4cqw; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; text-shadow: 0 .3cqw 1.6cqw rgba(0,0,0,.65); z-index: 2; }
+.reel-title .hl { display: block; }
+.reel-sub { position: absolute; left: 8cqw; right: 8cqw; bottom: 66cqw; text-align: center; font-size: 5cqw; font-weight: 700; line-height: 1.45; text-shadow: 0 .2cqw 1.2cqw rgba(0,0,0,.85); z-index: 2; }
+.reel-name { position: absolute; left: 50%; transform: translateX(-50%); bottom: 46cqw; white-space: nowrap; background: var(--lime-300); color: var(--green-900); font-size: 3.6cqw; font-weight: 800; padding: 1.4cqw 3.2cqw; z-index: 2; }
+.reel-name span { font-weight: 500; }
+.reel-badge { position: absolute; left: 50%; transform: translateX(-50%); bottom: 56cqw; white-space: nowrap; background: var(--white); color: var(--ink); font-size: 3.4cqw; font-weight: 700; padding: 1cqw 3cqw; z-index: 2; }
+.frame--916 .logo { bottom: 36cqw; }
+.reel-scene { position: absolute; inset: 0; background: linear-gradient(175deg, #8d9a85, #4a574a 50%, #222d24); }
+.reel-scene .photo-note { top: 46%; font-size: 3.6cqw; padding: 0 12cqw; }
+.safe-guide::after { content: ""; position: absolute; top: 12cqw; bottom: 38cqw; left: 6cqw; right: 6cqw; border: 1px dashed rgba(255,255,255,.45); pointer-events: none; }
+
+/* 콘티 카드: 프레임 + 설명 */
+.cut { width: var(--w, 300px); }
+.cut .frame { width: 100%; }
+.cut-info { background: var(--white); border: 1px solid var(--line); border-top: 0; padding: 10px 12px; font-size: 13px; }
+.cut-info strong { display: block; color: var(--green-500); }
+.cut-info p { color: var(--ink-sub); margin-top: 4px; }
+
+/* ── 스레드 / 블로그 / 네이버 카페 미리보기 ── */
+.post { width: min(100%, 420px); background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px; font-size: 15px; line-height: 1.65; }
+.post-head { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--ink-sub); }
+.post-head b { display: block; color: var(--ink); font-size: 14px; }
+.avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--green-700); color: var(--white); display: grid; place-items: center; font: 700 11px var(--serif); }
+.channel { display: inline-block; background: var(--sage-100); color: var(--green-900); font-size: 12px; font-weight: 700; padding: 2px 8px; margin-bottom: 8px; }
+.post h2 { font-size: 20px; line-height: 1.4; margin-bottom: 10px; }
+.post h3 { font-size: 16px; margin: 18px 0 6px; padding-left: 8px; border-left: 3px solid var(--green-500); }
+.post p + p { margin-top: 10px; }
+.post-foot { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; font-size: 13px; color: var(--ink-sub); }
+.check-needed { color: var(--alert); font-weight: 700; }
+
+
+.c0106 .blank li { grid-template-columns: 8cqw 1fr 20cqw; padding-top: 4cqw; padding-bottom: 4cqw; }
+.c0106 .blank li i { border-bottom: .35cqw solid var(--line); height: 4.5cqw; }
+.c0106 .compare { width: 100%; margin-top: 5cqw; border-collapse: collapse; background: var(--cream-50); color: var(--ink); font-size: 3.4cqw; }
+.c0106 .compare th, .c0106 .compare td { border: .25cqw solid var(--line); height: 9.5cqw; padding: 0 2cqw; text-align: center; }
+.c0106 .compare thead th { background: var(--sage-100); font-weight: 800; height: 8cqw; }
+.c0106 .compare tbody th { text-align: left; font-weight: 700; width: 40%; }
+
+.c0111 .time { list-style: none; margin-top: 6cqw; }
+.c0111 .time li { display: flex; gap: 5cqw; align-items: center; font-size: 4cqw; font-weight: 700; padding: 4.5cqw 1cqw; border-bottom: .25cqw solid rgba(255,255,255,.3); }
+.c0111 .time b { color: var(--lime-300); font-size: 5cqw; font-weight: 800; width: 14cqw; }
+.c0113 .ab { margin-top: 7cqw; }
+.c0113 .ab p { display: flex; align-items: center; gap: 1.6cqw; margin-bottom: 3.5cqw; }
+.c0113 .ab b { font-size: 5cqw; width: 8cqw; }
+.c0113 .ab i { width: 10cqw; height: 10cqw; border: .35cqw solid var(--lime-300); }
+.c0113 .ab i.on { background: var(--lime-300); }
+.c0113 .ab small { font-size: 2.8cqw; opacity: .8; }
+.c0115 .blank li { grid-template-columns: 8cqw 1fr 20cqw 9cqw; padding-top: 4cqw; padding-bottom: 4cqw; }
+.c0115 .blank li i { border-bottom: .35cqw solid var(--line); height: 4.5cqw; }
+.c0115 .blank li em { font-style: normal; font-size: 3cqw; padding-left: 1.4cqw; }
+.c0118 .photo-note { top: 20%; }
+.c0118 .ox { display: flex; gap: 4cqw; margin-bottom: 6cqw; }
+.c0118 .ox span { width: 15cqw; height: 15cqw; border: .5cqw solid var(--lime-300); border-radius: 50%; display: grid; place-items: center; font-size: 8cqw; font-weight: 800; }
+.c0118 .graphic { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8cqw; }
+.c0118 .x { font-size: 38cqw; font-weight: 800; line-height: 1; color: var(--lime-300); }
+.c0118 .drop { width: 13cqw; height: 13cqw; background: var(--sage-100); border-radius: 0 50% 50% 50%; transform: rotate(45deg); }
+
+
+.c0125 .tight { margin-top: 3.5cqw; gap: 1.4cqw; }
+.c0125 .tight li { padding-top: 1.8cqw; padding-bottom: 1.8cqw; }
+.c0125 .range li { display: flex; gap: 4cqw; padding-top: 4.5cqw; padding-bottom: 4.5cqw; }
+.c0125 .range li::before { content: none; }
+.c0125 .range b { color: var(--green-500); width: 15cqw; font-weight: 800; }
+.c0129 .photo-note { top: 20%; }
+.c0129 .deadline { align-self: flex-start; border: .35cqw solid var(--lime-300); font-size: 3.4cqw; font-weight: 800; padding: 1.4cqw 3.2cqw; margin-bottom: 3cqw; }
+.c0129 .weeks { display: flex; gap: 2.4cqw; margin-top: 8cqw; }
+.c0129 .weeks span { flex: 1; text-align: center; background: var(--cream-50); color: var(--green-900); font-size: 6cqw; font-weight: 800; padding: 8cqw 0; border-bottom: .9cqw solid var(--lime-300); }
+.reels .cut .frame { --w: 100%; }
+.reels figcaption.cut-info { max-width: none; margin-top: 0; }
+.reels .reel-sub { font-size: 4.8cqw; }
+.threads .th-icons { display: flex; gap: 18px; margin-top: 14px; }
+.threads .th-icons svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.bcx .post ul { margin: 8px 0 8px 20px; }
+.bcx .post h3 + p, .bcx .post ul + p { margin-top: 6px; }
+.bcx .draft { display: inline-block; border: 1px solid var(--alert); color: var(--alert); font-size: 12px; font-weight: 700; padding: 1px 8px; margin-bottom: 8px; vertical-align: top; }
+html,body { background: #ecede8; }
+.d-root { max-width: 1320px; margin: 0 auto; padding: 0 20px 64px; }
+.d-top { padding: 28px 0 14px; }
+.d-eyebrow { font-size: 13px; font-weight: 700; color: var(--green-500); }
+.d-top h1 { font-size: 28px; line-height: 1.3; letter-spacing: -.02em; }
+.d-sub, .d-note, .d-meta { font-size: 13px; color: var(--ink-sub); }
+.d-nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0; background: #ecede8; border-bottom: 1px solid var(--line); }
+.d-tab, .d-toggle { font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--ink); cursor: pointer; }
+.d-tab span { font-weight: 500; opacity: .7; }
+.d-toggle-only { margin-left: auto; }
+.d-root[data-tab="all"] .d-tab-all, .d-root[data-tab="car"] .d-tab-car, .d-root[data-tab="reel"] .d-tab-reel, .d-root[data-tab="th"] .d-tab-th, .d-root[data-tab="blog"] .d-tab-blog, .d-root[data-tab="cafe"] .d-tab-cafe { background: var(--green-900); border-color: var(--green-900); color: var(--white); }
+.d-root[data-only="1"] .d-toggle-only, .d-root[data-safe="1"] .d-toggle-safe { background: var(--alert); border-color: var(--alert); color: var(--white); }
+.d-sec { display: none; padding-top: 16px; }
+.d-root[data-tab="all"] .d-sec-all, .d-root[data-tab="car"] .d-sec-car, .d-root[data-tab="reel"] .d-sec-reel, .d-root[data-tab="th"] .d-sec-th, .d-root[data-tab="blog"] .d-sec-blog, .d-root[data-tab="cafe"] .d-sec-cafe { display: block; }
+.d-root[data-only="1"] [data-flag="0"] { display: none; }
+.d-common { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--alert); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+.d-common h2 { font-size: 15px; margin-bottom: 4px; }
+.d-common ul { padding-left: 18px; font-size: 13.5px; color: var(--alert); }
+.d-list { list-style: none; display: grid; gap: 6px; }
+.d-row { font: inherit; width: 100%; text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 48px; padding: 8px 14px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; color: var(--ink); }
+.d-rdate { width: 72px; font-weight: 800; font-size: 14px; }
+.d-rch { width: 56px; font-size: 13px; color: var(--green-500); font-weight: 700; }
+.d-rtitle { flex: 1 1 200px; min-width: 0; font-size: 14px; }
+.d-badge { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--alert); color: var(--white); white-space: nowrap; }
+.d-badge--none { background: var(--sage-100); color: var(--green-900); }
+.d-note { margin-bottom: 10px; }
+.d-safe { margin-bottom: 10px; }
+.d-stack { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.d-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); align-items: start; }
+.d-card { min-width: 0; background: #f7f7f3; border: 1px solid var(--line); border-radius: 14px; padding: 16px; scroll-margin-top: 130px; }
+.d-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.d-date { font-size: 14px; font-weight: 800; color: var(--green-500); }
+.d-title { flex-basis: 100%; font-size: 17px; line-height: 1.4; }
+.d-meta { flex-basis: 100%; }
+.d-checks { list-style: disc; font-size: 13px; line-height: 1.6; color: var(--alert); background: #fbf1ee; border-radius: 8px; padding: 8px 12px 8px 28px; margin-bottom: 12px; }
+.d-strip { display: flex; gap: 14px; overflow-x: auto; align-items: flex-start; padding-bottom: 10px; }
+.d-strip figure { flex: none; width: 224px; }
+.d-strip .frame--45 { --w: 224px; }
+.d-strip .cut { --w: 232px; width: 232px; }
+.d-strip .cut .frame { --w: 100%; }
+.d-strip figcaption { font-size: 12.5px; color: var(--ink-sub); margin-top: 6px; }
+.d-strip figcaption.cut-info { margin-top: 0; }
+.d-cap summary, .d-ref summary { cursor: pointer; font-size: 14px; font-weight: 700; min-height: 40px; padding-top: 10px; }
+.d-ref p { font-size: 13px; color: var(--ink-sub); margin-bottom: 8px; }
+.d-cap .post { margin-top: 6px; width: min(100%, 520px); }
+.d-grid .post { width: 100%; }
+@media (max-width: 600px) {
+  .d-root { padding: 0 12px 48px; }
+  .d-nav { position: static; }
+  .d-toggle-only { margin-left: 0; }
+  .d-card { padding: 12px; }
+}
+
+</style>
+</head>
+<body>
+<div class="d-root" data-tab="all" data-only="0" data-safe="0">
+<header class="d-top"><p class="d-eyebrow">WIM Center · 내부 검토용 · 비공개</p><h1>1월 SNS 콘텐츠 미리보기</h1>
+<p class="d-sub">2027년 1/4~1/29 · 총 35건 · 게시 전 확인이 있는 게시물 23건</p></header>
+<nav class="d-nav" aria-label="채널"><button type="button" class="d-tab d-tab-all" onclick="setTab('all')">전체 일정 <span>35</span></button><button type="button" class="d-tab d-tab-car" onclick="setTab('car')">캐러셀 <span>11</span></button><button type="button" class="d-tab d-tab-reel" onclick="setTab('reel')">릴스 <span>4</span></button><button type="button" class="d-tab d-tab-th" onclick="setTab('th')">스레드 <span>12</span></button><button type="button" class="d-tab d-tab-blog" onclick="setTab('blog')">블로그 <span>4</span></button><button type="button" class="d-tab d-tab-cafe" onclick="setTab('cafe')">카페 <span>4</span></button><button type="button" class="d-toggle d-toggle-only" onclick="flip('only')">확인 필요만 보기</button></nav>
+<main class="d-main"><section class="d-sec d-sec-all"><div class="d-common"><h2>공통 게시 전 확인</h2><ul>
+<li>사진·영상 자리는 모두 임시 화면 — 실제 촬영본과 인물 동의가 필요</li>
+<li>로고 표기와 색은 임시(공식 로고 파일·브랜드 색 확인 필요)</li>
+<li>1/8 소재(캐러셀·스레드)는 운영안 지정 의료 광고 표현 검토 대상</li>
+<li>블로그·카페 본문은 모두 초안(운영안에는 제목·키워드·주제만 있음)</li></ul></div><ol class="d-list"><li data-flag="1"><button type="button" class="d-row" onclick="jump('c0104')"><span class="d-rdate">1/4(월)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[새해 감량] 올해 꼭 정해야 할 목표 3가지</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('t0104')"><span class="d-rdate">1/4(월)</span><span class="d-rch">스레드</span><span class="d-rtitle">새해 감량 목표 3가지</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('b0105')"><span class="d-rdate">1/5(화)</span><span class="d-rch">블로그</span><span class="d-rtitle">직장인건강검진 결과표, 체중 말고 함께 볼 항목</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('f0105')"><span class="d-rdate">1/5(화)</span><span class="d-rch">카페</span><span class="d-rtitle">검진표 받으면 어느 칸부터 보세요?</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('c0106')"><span class="d-rdate">1/6(수)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[롱제비티] 체중보다 먼저 보는 숫자 3가지</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0106')"><span class="d-rdate">1/6(수)</span><span class="d-rch">스레드</span><span class="d-rtitle">검진표</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('r0107')"><span class="d-rdate">1/7(목)</span><span class="d-rch">릴스</span><span class="d-rtitle">매일 운동해야 할까</span><span class="d-badge">게시 전 확인 5</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('c0108')"><span class="d-rdate">1/8(금)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[감량 유지] 식욕이 돌아온 날, 점검 3가지</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('t0108')"><span class="d-rdate">1/8(금)</span><span class="d-rch">스레드</span><span class="d-rtitle">돌아온 식욕</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('c0111')"><span class="d-rdate">1/11(월)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[감량 식단] 점심 굶은 날, 밤에 터지는 이유</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0111')"><span class="d-rdate">1/11(월)</span><span class="d-rch">스레드</span><span class="d-rtitle">점심 굶은 날 밤</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('b0112')"><span class="d-rdate">1/12(화)</span><span class="d-rch">블로그</span><span class="d-rtitle">단백질쉐이크 고르는 법, 성분표에서 볼 4가지</span><span class="d-badge">게시 전 확인 2</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('f0112')"><span class="d-rdate">1/12(화)</span><span class="d-rch">카페</span><span class="d-rtitle">점심 대충 먹은 날, 밤에 더 당기지 않으세요?</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('c0113')"><span class="d-rdate">1/13(수)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[감량 목표] 새해에 빼야 할 건 ‘체중’이 아니라 ‘체지방’</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0113')"><span class="d-rdate">1/13(수)</span><span class="d-rch">스레드</span><span class="d-rtitle">체성분</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('r0114')"><span class="d-rdate">1/14(목)</span><span class="d-rch">릴스</span><span class="d-rtitle">샐러드만 먹는데 왜 밤에 당길까</span><span class="d-badge">게시 전 확인 3</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('c0115')"><span class="d-rdate">1/15(금)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[단백질 트렌드] 쉐이크, 식사 대신? 더해서?</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0115')"><span class="d-rdate">1/15(금)</span><span class="d-rch">스레드</span><span class="d-rtitle">쉐이크 타이밍</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('c0118')"><span class="d-rdate">1/18(월)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[회복 트렌드] 땀 500g 빠졌다면, 지방일까요?</span><span class="d-badge">게시 전 확인 2</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0118')"><span class="d-rdate">1/18(월)</span><span class="d-rch">스레드</span><span class="d-rtitle">땀과 체지방</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('b0119')"><span class="d-rdate">1/19(화)</span><span class="d-rch">블로그</span><span class="d-rtitle">강남 1인사우나, 예약 전에 확인할 것</span><span class="d-badge">게시 전 확인 3</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('f0119')"><span class="d-rdate">1/19(화)</span><span class="d-rch">카페</span><span class="d-rtitle">사우나 다녀오면 빠진 500g, 지방일까요?</span><span class="d-badge">게시 전 확인 2</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('c0120')"><span class="d-rdate">1/20(수)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[슬로우 웰니스] 아무도 나를 안 부르는 30분</span><span class="d-badge">게시 전 확인 2</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0120')"><span class="d-rdate">1/20(수)</span><span class="d-rch">스레드</span><span class="d-rtitle">혼자 쉬는 30분</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('r0121')"><span class="d-rdate">1/21(목)</span><span class="d-rch">릴스</span><span class="d-rtitle">근육통의 오해</span><span class="d-badge">게시 전 확인 4</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('c0122')"><span class="d-rdate">1/22(금)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[콜드 웰니스] 영하의 챔버, 첫 방문 준비물 3가지</span><span class="d-badge">게시 전 확인 2</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('t0122')"><span class="d-rdate">1/22(금)</span><span class="d-rch">스레드</span><span class="d-rtitle">크라이오 첫 이용</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('c0125')"><span class="d-rdate">1/25(월)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[감량 유지] 요요 오기 전 신호 5가지</span><span class="d-badge">게시 전 확인 2</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0125')"><span class="d-rdate">1/25(월)</span><span class="d-rch">스레드</span><span class="d-rtitle">요요 점검</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('b0126')"><span class="d-rdate">1/26(화)</span><span class="d-rch">블로그</span><span class="d-rtitle">요요가 반복될 때 점검할 생활 습관</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('f0126')"><span class="d-rdate">1/26(화)</span><span class="d-rch">카페</span><span class="d-rtitle">요요 오기 전 신호, 몇 개 해당되세요?</span><span class="d-badge">게시 전 확인 1</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('r0127')"><span class="d-rdate">1/27(수)</span><span class="d-rch">릴스</span><span class="d-rtitle">탄수화물은 끊어야 할까</span><span class="d-badge">게시 전 확인 3</span></button></li><li data-flag="0"><button type="button" class="d-row" onclick="jump('t0127')"><span class="d-rdate">1/27(수)</span><span class="d-rch">스레드</span><span class="d-rtitle">탄수화물 끊기</span><span class="d-badge d-badge--none">개별 확인 항목 없음</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('c0129')"><span class="d-rdate">1/29(금)</span><span class="d-rch">캐러셀</span><span class="d-rtitle">[신년 감사제] 1월 감량 결심, 3개월로 이어갈 마지막 주말</span><span class="d-badge">게시 전 확인 4</span></button></li><li data-flag="1"><button type="button" class="d-row" onclick="jump('t0129')"><span class="d-rdate">1/29(금)</span><span class="d-rch">스레드</span><span class="d-rtitle">1/31 등록 마감</span><span class="d-badge">게시 전 확인 1</span></button></li></ol></section><section class="d-sec d-sec-car"><p class="d-note">캐러셀 11건 · 날짜순 · 프레임 줄은 옆으로 밀어 넘겨요.</p><div class="d-stack"><article class="d-card c0104" id="c0104" data-flag="1"><header class="d-head"><p class="d-date">1/4(월) · 캐러셀</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">[새해 감량] 올해 꼭 정해야 할 목표 3가지</h3><p class="d-meta">캐러셀 5장 (4:5) · 목표: 저장+공유, 상담 링크 클릭</p></header><ul class="d-checks"><li><b>검수 추가</b> · ‘혼자 하면 3일, 매니저와는 3개월’은 기간·효과를 암시하는 비교 문구 — 광고 심의 관점 확인</li></ul><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <span class="page">1 / 5</span>
+      <div class="pad pad--bottom">
+        <p class="memo">숫자보다 먼저,<br>3개월 가는 목표로 바꿔요</p><span class="tag">새해 감량 | 감량 프로그램</span><h2 class="display"><span class="hl">새해 감량 목표,</span><br>숫자 말고 ‘습관’으로</h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 5</span>
+      <div class="pad">
+        <span class="tag">WHY</span><h2 class="title">3일 만에<br><span class="hl">끊기는 이유</span></h2><ol class="list"><li>체중 숫자만 목표로 잡고</li><li>빨리 빼려 하고</li><li>흔들린 날의 대책이 없어요</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 5</span>
+      <div class="pad">
+        <span class="tag">GOAL</span><h2 class="title">3개월 가는<br><span class="hl">목표 3가지</span></h2><ol class="list"><li>체지방·근력 보기</li><li>주 단위 루틴</li><li>복귀 규칙 정하기</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 5</span>
+      <div class="pad">
+        <span class="tag">RESTART</span><h2 class="title">3일에 흔들려도<br><span class="hl">괜찮아요</span></h2><p class="text">다음 끼니부터<br>다시 하면 돼요</p><p class="note note--push">혼자 하면 3일,<br>매니저와는 3개월</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">5 / 5</span>
+      <div class="pad pad--center">
+        <span class="tag">CONSULTING</span><h2 class="title">1/31<br><span class="hl">등록 마감</span></h2><p class="text">12·18·24주 중<br>상담 후 선택</p><p class="cta">댓글에 ‘3개월’</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>5장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/4(월) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[새해 감량] 올해 꼭 정해야 할 목표 3가지 📌<br>숫자보다 먼저, 3개월 가는 목표로 바꿔요.</p>
+    <p>1️⃣ 체중 말고 ‘체지방·근력’으로 목표 정하기<br>2️⃣ ‘빨리’ 말고 ‘주 단위 루틴’으로 쪼개기<br>3️⃣ 흐트러진 날의 복귀 규칙 미리 정해두기</p>
+    <p>💡 이것만 기억하세요<br>3일 만에 흔들려도 실패가 아니에요. 다음 끼니부터 다시 하면 돼요.<br>혼자 하면 3일, 매니저와는 3개월.</p>
+    <p>💬 댓글에 ‘3개월’을 남겨주시면 상담 예약 링크를 안내드려요. (12·18·24주 중 기간은 상담 후 정해요)<br>🧩 기질·성향·생활패턴에 맞춘 시작 방법은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 작심삼일 다이어트, 새해 다이어트</div>
+  </article>
+</details></article><article class="d-card c0106" id="c0106" data-flag="0"><header class="d-head"><p class="d-date">1/6(수) · 캐러셀</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">[롱제비티] 체중보다 먼저 보는 숫자 3가지</h3><p class="d-meta">캐러셀 5장 (4:5) · 목표: 저장 수, 상담 링크 클릭</p></header><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 검진표 보는 손</p>
+      <span class="page">1 / 5</span>
+      <div class="pad pad--bottom">
+        <p class="memo">‘오래 가는 몸’을 위한 체크는<br>검진표에서 시작해요</p>
+        <span class="tag">LONGEVITY | 검진·수치</span>
+        <h2 class="display"><span class="hl">체중보다 먼저 보는</span><br>숫자 3가지</h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 5</span>
+      <div class="pad">
+        <span class="tag">CHECK</span>
+        <h2 class="title">검진표,<br><span class="hl">이 칸부터</span></h2>
+        <ol class="list">
+          <li>허리둘레</li>
+          <li>공복혈당·혈압</li>
+          <li>중성지방·HDL</li>
+        </ol>
+        <p class="note note--push">이 세 줄을 먼저 확인해요.</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장 · 사진을 넣는다면: 검진표 확대</figcaption>
+  </figure>
+
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 5</span>
+      <div class="pad">
+        <span class="tag">MY NUMBER</span>
+        <h2 class="title"><span class="hl">내 숫자</span> 적어보기</h2>
+        <ol class="list blank">
+          <li>허리둘레<i></i></li>
+          <li>공복혈당·혈압<i></i></li>
+          <li>중성지방·HDL<i></i></li>
+        </ol>
+        <p class="note note--push">허리둘레와 공복혈당·혈압,<br>중성지방·HDL을 적어두면<br>내 시작점이 보여요.</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장 · 사진을 넣는다면: 메모하는 손</figcaption>
+  </figure>
+
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 5</span>
+      <div class="pad">
+        <span class="tag">COMPARE</span>
+        <h2 class="title">작년 결과와<br><span class="hl">나란히</span></h2>
+        <p class="text">달라진 칸을 표시해 두세요.</p>
+        <table class="compare">
+          <thead><tr><th scope="col">항목</th><th scope="col">작년</th><th scope="col">올해</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">허리둘레</th><td></td><td></td></tr>
+            <tr><th scope="row">공복혈당·혈압</th><td></td><td></td></tr>
+            <tr><th scope="row">중성지방·HDL</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="note note--push">※ 수치 해석과 진단은 의료진의 몫이에요.</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 · 사진을 넣는다면: 결과지 두 장</figcaption>
+  </figure>
+
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">5 / 5</span>
+      <div class="pad pad--center">
+        <span class="tag">CONSULTING</span>
+        <h2 class="title">숫자를 알면<br><span class="hl">시작점이 보여요</span></h2>
+        <p class="text">검진 결과표를<br>상담 때 가져오세요.</p>
+        <p class="cta">저장해 두면 편해요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>5장 마무리 · 운영안 사진 메모: 상담 공간 (가이드상 마무리 장은 단색)</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/6(수) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[롱제비티] 체중보다 먼저 보는 숫자 3가지 📋<br>‘오래 가는 몸’을 위한 체크는 검진표에서 시작해요.</p>
+    <p>1️⃣ 허리둘레<br>2️⃣ 공복혈당·혈압<br>3️⃣ 중성지방·HDL</p>
+    <p>💡 이것만 기억하세요<br>내 시작점을 알아야 맞는 속도가 보여요. 작년 결과와 나란히 놓고 비교해 보세요.</p>
+    <p>※ 수치 해석과 진단은 의료진의 몫이에요.<br>📌 저장해 두었다가 상담 때 결과표를 가져와 주세요.<br>🧩 기질·성향·생활패턴에 맞춘 시작점은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 롱제비티, 건강검진 결과 보는 법, 허리둘레, 공복혈당</div>
+  </article>
+</details></article><article class="d-card c0108" id="c0108" data-flag="1"><header class="d-head"><p class="d-date">1/8(금) · 캐러셀</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">[감량 유지] 식욕이 돌아온 날, 점검 3가지</h3><p class="d-meta">캐러셀 5장 (4:5) · 목표: 저장 수, 상담 링크 클릭</p></header><ul class="d-checks"><li>확인 필요: 비만치료제 관련 소재라 게시 전 의료 광고 표현 검토 필요 (운영안 1월 캘린더 메모)</li></ul><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <span class="page">1 / 5</span>
+      <div class="pad pad--bottom">
+        <p class="memo">그날은 실패한 날이 아니라<br>‘점검하는 날’이에요</p><span class="tag">감량 유지 | 감량 이후</span><h2 class="display"><span class="hl">식욕이 돌아온 날,</span><br>체크 3가지</h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 5</span>
+      <div class="pad">
+        <span class="tag">MOMENT</span><h2 class="title">이런 순간,<br><span class="hl">흔들려요</span></h2><ol class="list"><li>끼니를 거른 날</li><li>늦게 잠든 날</li><li>약속이 몰린 날</li></ol><p class="note note--push">실패가 아니라<br>점검하는 날이에요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 5</span>
+      <div class="pad">
+        <span class="tag">CHECK</span><h2 class="title">먼저 점검할<br><span class="hl">3가지</span></h2><ol class="list"><li>식사: 끼니·단백질</li><li>운동: 근력 횟수</li><li>수면: 잠든 시각</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 5</span>
+      <div class="pad">
+        <span class="tag">TOGETHER</span><h2 class="title">혼자 판단하지<br><span class="hl">않기</span></h2><p class="text">굶어서 만회하기 전에<br>점검부터</p><p class="note note--push">※ 약 복용·중단은<br>꼭 의료진과 상의</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">5 / 5</span>
+      <div class="pad pad--center">
+        <span class="tag">SAVE</span><h2 class="title">돌아온 식욕도<br><span class="hl">계획할 수 있어요</span></h2><p class="cta">저장해 두고 흔들리는 날 꺼내보기</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>5장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/8(금) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[감량 유지] 식욕이 돌아온 날, 점검 3가지 🌿<br>그날은 실패한 날이 아니라 ‘점검하는 날’이에요.</p>
+    <p>1️⃣ 식사 – 끼니 시간과 단백질을 확인해요<br>2️⃣ 운동 – 이번 주 근력운동 횟수를 세어봐요<br>3️⃣ 수면 – 어제 몇 시에 잠들었는지 적어봐요</p>
+    <p>💡 이것만 기억하세요<br>굶어서 만회하기 전에, 식사·운동·수면 순서로 먼저 점검해요.</p>
+    <p>※ 약 복용과 중단은 꼭 의료진과 상의해 주세요.<br>📌 저장해 두고 식욕이 흔들리는 날 꺼내보세요.<br>🧩 기질·성향·생활패턴에 맞춘 감량 이후 관리는 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 다이어트 후 식욕, 감량 후 유지, 요요 예방</div>
+  </article>
+</details></article><article class="d-card c0111" id="c0111" data-flag="0"><header class="d-head"><p class="d-date">1/11(월) · 캐러셀</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">[감량 식단] 점심 굶은 날, 밤에 터지는 이유</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: 공유 수, ‘내 얘기’ 댓글</p></header><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 야근 책상 위 배달 앱</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">의지 문제가 아니라<br>‘하루의 흐름’ 문제일 수 있어요</p><span class="tag">감량 식단 | 식단 코칭</span><h2 class="display"><span class="hl">점심 굶은 날,</span><br>왜 밤에 터질까</h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">ONE DAY</span><h2 class="title">직장인의 <span class="hl">하루</span></h2><ul class="time"><li><b>08시</b>커피 한 잔</li><li><b>13시</b>바빠서 건너뜀</li><li><b>22시</b>배달 앱 열기</li></ul><p class="note note--push">문제는 비어 있던 낮</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">CHECK</span><h2 class="title">끼니별<br><span class="hl">최소 기준</span></h2><ol class="list list--check"><li>아침은 단백질 하나</li><li>점심은 거르지 않기</li><li>저녁은 채소 먼저</li></ol><p class="note note--push">저장해 두고 확인</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">COMMENT</span><h2 class="title">오늘 점심은<br><span class="hl">챙기셨나요?</span></h2><p class="text">내 얘기 같다면</p><p class="cta">댓글에 남겨주세요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/11(월) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[감량 식단] 점심 굶은 날, 밤에 터지는 이유 🌙<br>의지 문제가 아니라 ‘하루의 흐름’ 문제일 수 있어요.</p>
+    <p>⏰ 08시 커피 한 잔 → 13시 바빠서 건너뜀 → 22시 배달 앱 열기</p>
+    <p>1️⃣ 아침 – 단백질 하나<br>2️⃣ 점심 – 거르지 않기<br>3️⃣ 저녁 – 채소 먼저</p>
+    <p>💡 이것만 기억하세요<br>문제는 밤이 아니라 비어 있던 낮이에요.</p>
+    <p>💬 내 얘기 같다면 댓글에 남겨주세요. 같은 고민인 친구에게 공유해도 좋아요.<br>🧩 기질·성향·생활패턴에 맞춘 식단 설계는 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 직장인 다이어트 식단, 야식, 굶는 다이어트</div>
+  </article>
+</details></article><article class="d-card c0113" id="c0113" data-flag="0"><header class="d-head"><p class="d-date">1/13(수) · 캐러셀</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">[감량 목표] 새해에 빼야 할 건 ‘체중’이 아니라 ‘체지방’</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: 저장 수, 프로필 방문</p></header><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 측정 장비 앞 뒷모습</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">같은 체중이라도 몸은 달라요.<br>숫자 3개만 보면 돼요</p><span class="tag">감량 목표 | 체성분</span><h2 class="display">새해에 꼭 빼야 할 건<br><span class="hl">체중 말고 ‘체지방’</span></h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">BODY</span><h2 class="title">체중계가<br><span class="hl">알려주지 않는 것</span></h2><div class="ab"><p><b>A</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></p><p><b>B</b><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></p><small>■ 근육&ensp;□ 그 외, 예시</small></div><p class="note note--push">같은 체중이라도<br>근육·지방 구성은 달라요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">3 NUMBERS</span><h2 class="title">체지방 줄이려면<br><span class="hl">볼 3가지</span></h2><ol class="list"><li>골격근량<small>지키고 싶은 숫자</small></li><li>체지방률<small>줄이고 싶은 숫자</small></li><li>지난 측정과의 차이<small>한 번보다 변화</small></li></ol><p class="note note--push">시간대·조건은 비슷하게</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">SAVE</span><h2 class="title">한 번보다<br><span class="hl">변화를 보세요</span></h2><p class="cta">저장해 두고 측정 전에 꺼내보기</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/13(수) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[감량 목표] 새해에 빼야 할 건 ‘체중’이 아니라 ‘체지방’ ⚖️<br>같은 체중이라도 몸은 달라요. 숫자 3개만 보면 돼요.</p>
+    <p>1️⃣ 골격근량 – 지키고 싶은 숫자<br>2️⃣ 체지방률 – 줄이고 싶은 숫자<br>3️⃣ 지난 측정과의 차이 – 한 번보다 변화</p>
+    <p>💡 이것만 기억하세요<br>한 번의 숫자보다 변화를 보세요. 시간대와 조건을 비슷하게 맞춰야 비교가 돼요.</p>
+    <p>📌 저장해 두고 측정 전에 꺼내보세요.<br>🧩 기질·성향·생활패턴에 맞춘 체성분 관리 방향은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 체지방 줄이는 법, 체성분 분석, 체지방률, 골격근량</div>
+  </article>
+</details></article><article class="d-card c0115" id="c0115" data-flag="0"><header class="d-head"><p class="d-date">1/15(금) · 캐러셀</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">[단백질 트렌드] 쉐이크, 식사 대신? 더해서?</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: 저장 수</p></header><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 쉐이커 든 손</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">정답은 ‘내 하루’에 따라<br>달라요</p><span class="tag">단백질 트렌드 | 식단 코칭</span><h2 class="display"><span class="hl">쉐이크,</span><br>식사 대신? 더해서?</h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">MY DAY</span><h2 class="title">내 하루는<br><span class="hl">어느 쪽?</span></h2><ol class="list list--check"><li>아침을 거른 날</li><li>야근을 앞둔 저녁</li><li>운동한 뒤</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">LABEL</span><h2 class="title">성분표에서<br><span class="hl">볼 3가지</span></h2><ol class="list blank"><li>단백질<i></i><em>g</em></li><li>당류<i></i><em>g</em></li><li>열량<i></i><em>kcal</em></li></ol><p class="note note--push">고르기 전에 확인</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">SAVE</span><h2 class="title">내 하루에<br><span class="hl">맞는 타이밍</span></h2><p class="cta">저장해 두고 골라보세요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/15(금) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[단백질 트렌드] 쉐이크, 식사 대신? 더해서? 🥤<br>정답은 ‘내 하루’에 따라 달라요.</p>
+    <p>1️⃣ 아침을 거른 날<br>2️⃣ 야근을 앞둔 저녁<br>3️⃣ 운동한 뒤</p>
+    <p>💡 이것만 기억하세요<br>먼저 이 한 잔이 ‘식사’인지 ‘보충’인지 정하고, 성분표의 단백질·당류·열량을 확인하세요.</p>
+    <p>📌 저장해 두고 내 하루에 맞는 타이밍을 골라보세요.<br>🧩 기질·성향·생활패턴에 맞춘 식단 타이밍은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 단백질 쉐이크 먹는 시간, 식사 대용 쉐이크</div>
+  </article>
+</details></article><article class="d-card c0118" id="c0118" data-flag="1"><header class="d-head"><p class="d-date">1/18(월) · 캐러셀</p><span class="d-badge">게시 전 확인 2</span><h3 class="d-title">[회복 트렌드] 땀 500g 빠졌다면, 지방일까요?</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: O/X 댓글, 공유 수</p></header><ul class="d-checks"><li>확인 필요: 3장 확인 항목: 운영안 카드에는 ‘혈압’, 본문에는 ‘고혈압’ — 본문 기준 ‘고혈압’으로 표기</li><li><b>검수 추가</b> · 이용 제한 대상(심혈관 질환·고혈압·임신)이 센터 실제 기준과 맞는지, 빠진 대상은 없는지 확인</li></ul><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 수건과 물병</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">O일까 X일까,<br>댓글로 먼저 골라보세요</p><p class="ox"><span>O</span><span>X</span></p><span class="tag">회복 트렌드 | 회복 상식</span><h2 class="display">땀 흘려 빠진 500g,<br><span class="hl">지방일까요?</span></h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">ANSWER</span><h2 class="title">정답은 <span class="hl">X</span></h2><div class="graphic"><span class="x">X</span><span class="drop"></span></div><p class="note note--push">대부분은 수분이라<br>물을 마시면 돌아와요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">REST</span><h2 class="title">사우나는<br><span class="hl">쉬는 시간으로</span></h2><p class="text"><b>이용 전 꼭 확인</b></p><ol class="list list--check"><li>심혈관 질환</li><li>고혈압</li><li>임신 중</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">COMMENT</span><h2 class="title">나온 뒤엔<br><span class="hl">물부터</span></h2><p class="text">O였나요, X였나요?</p><p class="cta">댓글로 알려주세요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/18(월) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[회복 트렌드] 땀 500g 빠졌다면, 지방일까요? 🔥<br>O일까 X일까, 댓글로 먼저 골라보세요.</p>
+    <p>정답은 X 🙅<br>1️⃣ 땀으로 줄어든 무게는 대부분 수분이에요<br>2️⃣ 물을 마시면 다시 돌아와요<br>3️⃣ 인프라레드 사우나는 감량보다 ‘쉬는 시간’으로 즐겨요</p>
+    <p>💡 이것만 기억하세요<br>사우나 뒤엔 물부터. 땀의 무게가 아니라 회복의 시간이 포인트예요.</p>
+    <p>※ 심혈관 질환·고혈압·임신 중이라면 이용 전에 꼭 확인해 주세요.<br>💬 O였나요, X였나요? 댓글로 알려주세요.<br>🧩 기질·성향·생활패턴에 맞춘 회복 루틴은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 사우나 체중감량, 땀 체지방, 강남 사우나</div>
+  </article>
+</details></article><article class="d-card c0120" id="c0120" data-flag="1"><header class="d-head"><p class="d-date">1/20(수) · 캐러셀</p><span class="d-badge">게시 전 확인 2</span><h3 class="d-title">[슬로우 웰니스] 아무도 나를 안 부르는 30분</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: 저장+공유, 예약 링크 클릭</p></header><ul class="d-checks"><li>확인 필요: 30분 루틴은 실제 코스인지 센터 확인</li><li>확인 필요: 위치·운영시간 최신 여부</li></ul><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 조명 낮춘 프라이빗 룸</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">알림은 끄고, 조명은 낮추고,<br>몸은 편하게</p><span class="tag">슬로우 웰니스 | 프라이빗 웰니스</span><h2 class="display"><span class="hl">아무도 안 부르는</span><br>30분</h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">ROUTINE</span><h2 class="title">30분 루틴 <span class="hl">예시</span></h2><ol class="list"><li>0분 · 알림 끄기</li><li>10분 · 조명 낮추기</li><li>30분 · 천천히 정리</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장 · <span class="check-needed">확인 필요: 30분 루틴은 실제 코스인지 센터 확인</span></figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">VISIT</span><h2 class="title">강남역 10번 출구<br><span class="hl">도보 3분</span></h2><p class="text">평일 10–22시<br>주말 10–16시</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장 · 사진을 넣는다면: 센터 입구<br><span class="check-needed">확인 필요: 위치·운영시간 최신 여부</span></figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">BOOKING</span><h2 class="title">오늘의 30분,<br><span class="hl">예약해 두세요</span></h2><p class="cta">프로필 링크에서 예약</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/20(수) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[슬로우 웰니스] 아무도 나를 안 부르는 30분 🫧<br>알림은 끄고, 조명은 낮추고, 몸은 편하게.</p>
+    <p>1️⃣ 0분 – 알림 끄기<br>2️⃣ 10분 – 조명 낮추기<br>3️⃣ 30분 – 천천히 정리하기</p>
+    <p>💡 이것만 기억하세요<br>회복도 약속처럼 먼저 잡아두어야 지켜져요.</p>
+    <p>📍 강남역 10번 출구 도보 3분<br>⏰ 평일 10–22시 · 주말 10–16시<br>👉 오늘의 30분은 프로필 링크에서 예약해 주세요.<br>🧩 기질·성향·생활패턴에 맞춘 컨디션 회복은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 웰니스 트렌드, 강남역 프라이빗 웰니스, 직장인 휴식, 강남 회복 케어</div>
+  </article>
+</details></article><article class="d-card c0122" id="c0122" data-flag="1"><header class="d-head"><p class="d-date">1/22(금) · 캐러셀</p><span class="d-badge">게시 전 확인 2</span><h3 class="d-title">[콜드 웰니스] 영하의 챔버, 첫 방문 준비물 3가지</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: 첫 이용 문의 댓글·DM</p></header><ul class="d-checks"><li>확인 필요: ‘상담 → 준비 → 이용’ 순서 센터 확인</li><li><b>검수 추가</b> · 이용 제한 대상(심혈관 질환·고혈압·임신)이 센터 실제 기준과 맞는지, 빠진 대상은 없는지 확인</li></ul><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 챔버 문 앞 냉기</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">처음이라면<br>당연히 궁금해요</p><span class="tag">콜드 웰니스 | 첫 이용 가이드</span><h2 class="display">영하의 챔버,<br><span class="hl">첫 방문 준비물 3가지</span></h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">READY</span><h2 class="title">이것만<br><span class="hl">챙기세요</span></h2><ol class="list list--check"><li>복장은 센터 안내대로</li><li>금속 액세서리 빼기</li><li>몸의 물기 닦기</li></ol><p class="note note--push">상담 → 준비 → 이용</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장 · <span class="check-needed">확인 필요: ‘상담 → 준비 → 이용’ 순서 센터 확인</span></figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">NOTICE</span><h2 class="title">이용 전<br><span class="hl">꼭 알려주세요</span></h2><ol class="list"><li>심혈관 질환</li><li>고혈압</li><li>임신 중</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">Q&amp;A</span><h2 class="title">처음이어도<br><span class="hl">괜찮아요</span></h2><p class="text">궁금한 점은</p><p class="cta">댓글로 남겨주세요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/22(금) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[콜드 웰니스] 영하의 챔버, 첫 방문 준비물 3가지 ❄️<br>처음이라면 당연히 궁금해요.</p>
+    <p>1️⃣ 복장 – 센터 안내에 따라 준비해요<br>2️⃣ 액세서리 – 금속은 빼고 들어가요<br>3️⃣ 몸 – 물기는 닦고 들어가요</p>
+    <p>💡 이것만 기억하세요<br>처음이어도 괜찮아요. 준비물만 알면 돼요.</p>
+    <p>※ 심혈관 질환·고혈압·임신 중이라면 이용 전에 먼저 알려주세요.<br>💬 궁금한 점은 댓글이나 DM으로 남겨주세요.<br>🧩 기질·성향·생활패턴에 맞춘 컨디션 회복은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 콜드 테라피, 크라이오 테라피, 크라이오 챔버 후기, 강남 크라이오</div>
+  </article>
+</details></article><article class="d-card c0125" id="c0125" data-flag="1"><header class="d-head"><p class="d-date">1/25(월) · 캐러셀</p><span class="d-badge">게시 전 확인 2</span><h3 class="d-title">[감량 유지] 요요 오기 전 신호 5가지</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: 저장 수, 개수 댓글</p></header><ul class="d-checks"><li>확인 필요: 개수 구간(0~1 / 2~3 / 4~5)은 매니저 확인</li><li>확인 필요: 본문의 개수 구간은 매니저 확인 후 게시</li></ul><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 구석에 둔 체중계</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">체중계보다 생활에서<br>먼저 보여요</p><span class="tag">감량 유지 | 요요 점검</span><h2 class="display"><span class="hl">요요 오기 전</span><br>신호 5가지</h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">CHECK</span><h2 class="title">몇 개나<br><span class="hl">해당되나요?</span></h2><ol class="list list--check tight"><li>끼니를 자주 거른다</li><li>잠드는 시간이 늦어졌다</li><li>주말에 몰아 먹는다</li><li>운동 약속을 미룬다</li><li>체중 재기를 피한다</li></ol>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">NEXT</span><h2 class="title">개수별<br><span class="hl">다음 행동</span></h2><ul class="list range"><li><b>0~1개</b>지금 리듬 유지</li><li><b>2~3개</b>생활 점검</li><li><b>4~5개</b>상담 권장</li></ul>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장 · <span class="check-needed">확인 필요: 개수 구간(0~1 / 2~3 / 4~5)은 매니저 확인</span></figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">COMMENT</span><h2 class="title"><span class="hl">몇 개였나요?</span></h2><p class="cta">댓글에 숫자만 남겨주세요</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/25(월) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[감량 유지] 요요 오기 전 신호 5가지, 몇 개 해당? 📉<br>체중계보다 생활에서 먼저 보여요. 체크해 보세요.</p>
+    <p>☐ 끼니를 자주 거른다<br>☐ 잠드는 시간이 늦어졌다<br>☐ 주말에 몰아 먹는다<br>☐ 운동 약속을 미룬다<br>☐ 체중 재기를 피한다</p>
+    <p>💡 이것만 기억하세요<br>0~1개는 지금 리듬 유지, 2~3개는 생활 점검, 4~5개는 상담을 권해요.</p>
+    <p>💬 몇 개였나요? 댓글에 숫자만 남겨주세요.<br>🧩 기질·성향·생활패턴에 맞춘 요요 점검은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 요요 현상, 다이어트 정체기, 요요 방지</div>
+  </article>
+</details></article><article class="d-card c0129" id="c0129" data-flag="1"><header class="d-head"><p class="d-date">1/29(금) · 캐러셀</p><span class="d-badge">게시 전 확인 4</span><h3 class="d-title">[신년 감사제] 1월 감량 결심, 3개월로 이어갈 마지막 주말</h3><p class="d-meta">캐러셀 4장 (4:5) · 목표: 상담 예약 수</p></header><ul class="d-checks"><li>확인 필요: 혜택 내용과 적용 조건</li><li>확인 필요: ‘가격은 그대로’, ‘감량 패키지권’, ‘조건부 연장 혜택’은 운영안 문구 그대로 — 실제 가격·혜택 조건 확인 후 게시</li><li><b>검수 추가</b> · ‘혼자 하면 3일, 매니저와는 3개월’은 기간·효과를 암시하는 비교 문구 — 광고 심의 관점 확인</li><li><b>검수 추가</b> · 운영안 혜택 표는 12주 기준 — 18·24주에도 패키지권·연장이 적용되는지, 연장 조건(기간 안에 관리를 모두 받은 경우) 표기 확인</li></ul><div class="d-strip" tabindex="0">
+
+  <figure>
+    <div class="frame frame--45 bg-photo">
+      <p class="photo-note">[사진] 운동 가방 멘 뒷모습</p><span class="page">1 / 4</span>
+      <div class="pad pad--bottom">
+        <p class="memo">혼자 하면 3일,<br>매니저와는 3개월</p><p class="deadline">마지막 주말 · 1/31 마감</p><span class="tag">신년 감사제 | 혜택·마감</span><h2 class="display">1월 감량 결심,<br><span class="hl">3개월로</span></h2>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>1장 표지</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-light">
+      <span class="page">2 / 4</span>
+      <div class="pad">
+        <span class="tag">BENEFIT</span><h2 class="title">지금 <span class="hl">등록하면</span></h2><ol class="list"><li>감량 패키지권</li><li>조건부 연장 혜택</li></ol><p class="note note--push">* 적용 조건은 상담 안내</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>2장 · <span class="check-needed">확인 필요: 혜택 내용과 적용 조건</span></figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">3 / 4</span>
+      <div class="pad">
+        <span class="tag">PERIOD</span><h2 class="title">12·18·24주<br><span class="hl">내게 맞는 기간</span></h2><p class="weeks"><span>12주</span><span>18주</span><span>24주</span></p><p class="note note--push">상담 후<br>일정에 맞춰 선택</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>3장</figcaption>
+  </figure>
+  <figure>
+    <div class="frame frame--45 bg-dark">
+      <span class="page">4 / 4</span>
+      <div class="pad pad--center">
+        <span class="tag">CONSULTING</span><h2 class="title">1/31<br><span class="hl">등록 마감</span></h2><p class="cta">프로필 링크에서 상담 예약</p>
+      </div>
+      <div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption>4장 마무리</figcaption>
+  </figure>
+
+</div><details class="d-cap"><summary>인스타그램 본문(안) 보기</summary>
+  <article class="post">
+    <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/29(금) 게시 예정</div></div>
+    <span class="channel">인스타그램 본문(안)</span>
+    <p>[신년 감사제] 1월 감량 결심, 3개월로 이어갈 마지막 주말 ⏰<br>혼자 하면 3일, 매니저와는 3개월.</p>
+    <p>1️⃣ 1/31(일) 등록 마감<br>2️⃣ 12·18·24주 중 상담 후 내 일정에 맞춰 선택<br>3️⃣ 가격은 그대로, 감량 패키지권·조건부 연장 혜택을 더해요</p>
+    <p>💡 이것만 기억하세요<br>결심이 3일에서 끊기지 않게, 마감 전에 상담부터 예약해 두세요.</p>
+    <p>※ 혜택 적용 조건은 상담에서 안내드려요.<br>👉 프로필 링크에서 상담을 예약해 주세요.<br>🧩 기질·성향·생활패턴에 맞춘 프로그램 기간은 윔센터 상담에서 확인해요.</p>
+    <div class="post-foot">검색 키워드: 강남 다이어트 센터, 12주 다이어트 프로그램, 신년 다이어트</div>
+  </article>
+</details></article></div></section><section class="d-sec d-sec-reel"><p class="d-note">릴스 4건 · 날짜순 · 컷 줄은 옆으로 밀어 넘겨요.</p><p class="d-safe"><button type="button" class="d-toggle d-toggle-safe" onclick="flip('safe')">안전 영역 점선</button></p><div class="d-stack"><article class="d-card reels" id="r0107" data-flag="1"><header class="d-head"><p class="d-date">1/7(목) · 릴스</p><span class="d-badge">게시 전 확인 5</span><h3 class="d-title">매일 운동해야 할까</h3><p class="d-meta">릴스 (9:16) · 권석훈 매니저 편 · A형 · 약 45초 · 엔딩: 상담에서 내 유형부터 확인</p></header><ul class="d-checks"><li>확인 필요 · ‘재활운동전문가’ 표기의 자격 근거, 권석훈 매니저의 정확한 직함</li><li>확인 필요 · ‘WIM I-S 리포트’ 실제 명칭과 화면에 비춰도 되는지(개인정보 가림)</li><li>확인 필요 · 고객과 함께 나오는 장면은 촬영·게시 동의</li><li>확인 필요 · 1/7은 ‘감량이 더딘 이유 3가지’ 참고안(맨 아래)과 둘 중 어느 것으로 찍을지</li><li><b>검수 추가</b> · ‘근력 운동 주 2~3회’ 권장 문구는 전문가 검수</li></ul><div class="d-strip" tabindex="0">
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 매니저 인터뷰 상반신</p></div>
+      <p class="reel-title">매일 운동해야<span class="hl">감량되나요?</span></p>
+      <p class="reel-sub">Q. 매니저님, 감량하려면<br>매일 해야 해요?</p><p class="reel-badge">재활운동전문가가 답해요</p><p class="reel-name">권석훈 <span>매니저</span></p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 1 · 0~2초</strong><p><b>대사</b> 매니저님, 감량하려면 매일 운동해야 해요? 많이들 물어보세요.</p><p><b>화면</b> 인터뷰하듯 앉아서. 상단 제목 고정, 하단 이름·직함</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 손가락 3개</p></div>
+      <p class="reel-title">매일 운동해야<span class="hl">감량되나요?</span></p>
+      <p class="reel-sub">사람마다 달라서<br>세 가지 먼저 봐요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 2 · 2~6초</strong><p><b>대사</b> 그건 사람마다 달라요. 그래서 저는 세 가지를 먼저 봐요.</p><p><b>화면</b> 손가락 3개. 타이틀 카드 없이 자막만</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 생활 기록 함께 보기</p></div>
+      <p class="reel-title">매일 운동해야<span class="hl">감량되나요?</span></p>
+      <p class="reel-sub">첫 주부터 강하게?<br>금방 지칠 수 있어요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 3 · 6~16초</strong><p><b>대사</b> 첫 주부터 매일 강하게 하면 몸이 금방 지칠 수 있어요.</p><p><b>화면</b> 상담 테이블에서 생활 기록 함께 보기</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 1:1 자세 안내</p></div>
+      <p class="reel-title">매일 운동해야<span class="hl">감량되나요?</span></p>
+      <p class="reel-sub">걷기만 하기보다<br>근력도 챙겨요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 4 · 16~26초</strong><p><b>대사</b> 걷기만 하기보다 근력 운동도 주 2~3회 챙겨 보세요.</p><p><b>화면</b> 1:1로 자세를 살펴 주는 장면</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 회복 공간, 물 한 잔</p></div>
+      <p class="reel-title">매일 운동해야<span class="hl">감량되나요?</span></p>
+      <p class="reel-sub">쉬는 날의 회복도<br>루틴이에요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 5 · 26~35초</strong><p><b>대사</b> 그리고 쉬는 날. 회복도 루틴의 한 부분이에요.</p><p><b>화면</b> 회복 공간에서 고객과 물 마시며</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 리포트 같이 보기</p></div>
+      <p class="reel-title">매일 운동해야<span class="hl">감량되나요?</span></p>
+      <p class="reel-sub">나를 알면<br>맞는 횟수가 보여요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 6 · 35~41초</strong><p><b>대사</b> 내 기질이랑 생활습관을 알면, 나한테 맞는 횟수가 보여요.</p><p><b>화면</b> WIM I-S 리포트 같이 보기</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 손 흔드는 마무리</p></div>
+      <p class="reel-title">매일 운동해야<span class="hl">감량되나요?</span></p>
+      <p class="reel-sub">내 유형부터<br>확인해 보세요</p><div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption class="cut-info"><strong>컷 7 · 41~45초</strong><p><b>대사</b> 매일이 맞을지 궁금하면, 상담에서 내 유형부터 확인해요.</p><p><b>화면</b> 손 흔들며 마무리. 로고는 작게</p></figcaption>
+  </figure></div><div class="d-ref"><details><summary><b>참고안 · 1/7 대체 후보 ‘감량이 더딘 이유 3가지’</b> (4건에 포함하지 않음)</summary><p>운영안의 레퍼런스형 샘플. 컷 2 자막은 운영안에 따로 없어 대사를 줄여 넣었어요.</p><div class="d-strip" tabindex="0">
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 컵 앞에 두고 말 시작</p></div>
+      <p class="reel-title">운동 열심히 하는데<span class="hl">감량이 더딘 이유 3가지</span></p>
+      <p class="reel-sub">매일 가는데<br>몸무게는 그대로?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 1 · 0~3초</strong><p><b>대사</b> 열심히 운동하는데 감량이 더디다면, 세 가지를 살펴보세요.</p><p><b>화면</b> 컵을 앞에 두고 옆을 보며 바로 말 시작</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 줌인, 공감 표정</p></div>
+      <p class="reel-title">운동 열심히 하는데<span class="hl">감량이 더딘 이유 3가지</span></p>
+      <p class="reel-sub">매일 애쓰는데<br>체중이 그대로?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 2 · 3~8초</strong><p><b>대사</b> 매일 애쓰는데 체중이 그대로면 속상하죠.</p><p><b>화면</b> 편집 줌인, 공감하는 표정</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 손가락 하나</p></div>
+      <p class="reel-title">운동 열심히 하는데<span class="hl">감량이 더딘 이유 3가지</span></p>
+      <p class="reel-sub">첫째,<br>첫 주부터 매일 고강도</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 3 · 8~18초</strong><p><b>대사</b> 첫째, 첫 주부터 매일 고강도. 지치면 이어가기 어려워요.</p><p><b>화면</b> 손가락 하나, 생활 기록지 인서트 2초</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 손가락 둘</p></div>
+      <p class="reel-title">운동 열심히 하는데<span class="hl">감량이 더딘 이유 3가지</span></p>
+      <p class="reel-sub">둘째,<br>유산소만 한다</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 4 · 18~28초</strong><p><b>대사</b> 둘째, 유산소만 하는 것. 근력 운동도 주 2~3회 챙겨 보세요.</p><p><b>화면</b> 손가락 둘, 1:1 자세 안내 인서트 2초</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 손가락 셋</p></div>
+      <p class="reel-title">운동 열심히 하는데<span class="hl">감량이 더딘 이유 3가지</span></p>
+      <p class="reel-sub">셋째,<br>회복할 날이 없다</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 5 · 28~36초</strong><p><b>대사</b> 셋째, 회복할 날이 없는 것. 쉬어야 다음 루틴이 이어져요.</p><p><b>화면</b> 손가락 셋</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 컵 들고 정리</p></div>
+      <p class="reel-title">운동 열심히 하는데<span class="hl">감량이 더딘 이유 3가지</span></p>
+      <p class="reel-sub">힘든 방법보다<br>계속할 수 있는 루틴</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 6 · 36~42초</strong><p><b>대사</b> 가장 힘든 방법보다 계속할 수 있는 루틴을 골라요.</p><p><b>화면</b> 컵을 들고 여유 있게 정리</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 정면, 미소</p></div>
+      <p class="reel-title">운동 열심히 하는데<span class="hl">감량이 더딘 이유 3가지</span></p>
+      <p class="reel-sub">여러분은 몇 번째?<br>댓글로 알려주세요</p><div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption class="cut-info"><strong>컷 7 · 42~45초</strong><p><b>대사</b> 여러분은 몇 번째였어요? 댓글로 알려주세요.</p><p><b>화면</b> 카메라 정면, 미소</p></figcaption>
+  </figure>
+</div></details></div></article><article class="d-card reels" id="r0114" data-flag="1"><header class="d-head"><p class="d-date">1/14(목) · 릴스</p><span class="d-badge">게시 전 확인 3</span><h3 class="d-title">샐러드만 먹는데 왜 밤에 당길까</h3><p class="d-meta">릴스 (9:16) · 영양 매니저 편 · B형 대화형 · 약 47초 · 엔딩: ‘나는 언제 당기는지’ 댓글</p></header><ul class="d-checks"><li>확인 필요 · 영양 매니저 이름(운영안 ‘○○○’) — 정해지면 이름 띠에 추가</li><li>확인 필요 · 고객 질문 목소리를 누가 맡는지(연출이면 실제 고객 후기로 보이지 않게)</li><li>확인 필요 · ‘WIM I-S 리포트’ 실제 명칭·화면 노출 가능 여부</li></ul><div class="d-strip" tabindex="0">
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 컵 들고 듣는 매니저</p></div>
+      <p class="reel-title">샐러드만 먹는데<span class="hl">왜 밤에 당길까</span></p>
+      <p class="reel-sub">Q. 매니저님, 저 점심에<br>샐러드만 먹었는데요</p><p class="reel-name">영양 매니저</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 1 · 0~3초</strong><p><b>대사</b> (고객 질문 목소리) 매니저님, 저 점심에 샐러드만 먹었는데요…</p><p><b>화면</b> 매니저가 컵 들고 듣기. 상단 제목, 하단 직함</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 표정 클로즈업</p></div>
+      <p class="reel-title">샐러드만 먹는데<span class="hl">왜 밤에 당길까</span></p>
+      <p class="reel-sub">밤에는 배달 앱<br>켜게 되셨어요?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 2 · 3~8초</strong><p><b>대사</b> 혹시 밤에는 배달 앱을 켜게 되지 않으셨어요?</p><p><b>화면</b> 공감하며 되묻는 표정 클로즈업</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 샐러드 그릇</p></div>
+      <p class="reel-title">샐러드만 먹는데<span class="hl">왜 밤에 당길까</span></p>
+      <p class="reel-sub">거기 단백질<br>있었어요?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 3 · 8~18초</strong><p><b>대사</b> 그 샐러드에 단백질 있었어요? 채소만으로는 금방 허기질 수 있어요.</p><p><b>화면</b> 샐러드 그릇 가리키며</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 손목시계</p></div>
+      <p class="reel-title">샐러드만 먹는데<span class="hl">왜 밤에 당길까</span></p>
+      <p class="reel-sub">점심이랑 저녁 사이<br>몇 시간 비었어요?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 4 · 18~28초</strong><p><b>대사</b> 점심 먹고 저녁까지 몇 시간 비었는지도 봐야 해요.</p><p><b>화면</b> 손목시계 가리키며</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 밤 소파, 배달 앱</p></div>
+      <p class="reel-title">샐러드만 먹는데<span class="hl">왜 밤에 당길까</span></p>
+      <p class="reel-sub">당기는 이유는<br>사람마다 달라요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 5 · 28~37초</strong><p><b>대사</b> 밤에 당기는 이유는 사람마다 달라요. 배고파서인지, 스트레스인지부터 봐요.</p><p><b>화면</b> 밤 소파·배달 앱 컷(로고 없음)</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 리포트 같이 보기</p></div>
+      <p class="reel-title">샐러드만 먹는데<span class="hl">왜 밤에 당길까</span></p>
+      <p class="reel-sub">내 식습관부터 보고<br>점심을 같이 짜요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 6 · 37~43초</strong><p><b>대사</b> 그래서 기질이랑 식습관부터 보고, 나한테 맞는 점심을 같이 짜요.</p><p><b>화면</b> WIM I-S 리포트 같이 보기</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 턱 괴고 기다리기</p></div>
+      <p class="reel-title">샐러드만 먹는데<span class="hl">왜 밤에 당길까</span></p>
+      <p class="reel-sub">나는 언제<br>많이 당길까?</p><div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption class="cut-info"><strong>컷 7 · 43~47초</strong><p><b>대사</b> 나는 언제 많이 당길까요? 댓글로 알려주세요.</p><p><b>화면</b> 턱 괴고 대답 기다리기</p></figcaption>
+  </figure></div></article><article class="d-card reels" id="r0121" data-flag="1"><header class="d-head"><p class="d-date">1/21(목) · 릴스</p><span class="d-badge">게시 전 확인 4</span><h3 class="d-title">근육통의 오해</h3><p class="d-meta">릴스 (9:16) · 권석훈 매니저 편 · A형 · 약 45초 · 엔딩: 나한테 맞는 강도 같이 찾기</p></header><ul class="d-checks"><li>확인 필요 · ‘재활운동전문가’ 표기의 자격 근거</li><li>확인 필요 · 통증 관련 답변 문구는 전문가 검수(컷 7의 주의 안내는 빼지 않기)</li><li>확인 필요 · ‘WIM I-S 리포트’ 실제 명칭·화면 노출 가능 여부</li><li><b>검수 추가</b> · 컷 7의 통증 주의 안내는 대사에만 있고 화면 자막에는 없음 — 소리 없이 봐도 보이게 넣을지 결정</li></ul><div class="d-strip" tabindex="0">
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 어깨 으쓱</p></div>
+      <p class="reel-title">근육통이 없으면<span class="hl">효과도 없나요?</span></p>
+      <p class="reel-sub">Q. 매니저님, 하나도<br>안 아픈데 괜찮아요?</p><p class="reel-badge">재활운동전문가가 답해요</p><p class="reel-name">권석훈 <span>매니저</span></p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 1 · 0~2초</strong><p><b>대사</b> 매니저님, 오늘은 하나도 안 아픈데… 제대로 안 된 걸까요?</p><p><b>화면</b> 웃으며 어깨 으쓱. 상단 제목, 하단 이름·직함</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 손 저으며 대답</p></div>
+      <p class="reel-title">근육통이 없으면<span class="hl">효과도 없나요?</span></p>
+      <p class="reel-sub">네, 안 아파도<br>괜찮아요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 2 · 2~6초</strong><p><b>대사</b> 아니요. 안 아파도 괜찮아요.</p><p><b>화면</b> 손 저으며 바로 대답</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 계단, 난감한 표정</p></div>
+      <p class="reel-title">근육통이 없으면<span class="hl">효과도 없나요?</span></p>
+      <p class="reel-sub">아픈 게<br>점수는 아니에요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 3 · 6~16초</strong><p><b>대사</b> 뻐근해야 뿌듯하실 수 있어요. 그런데 통증이 점수는 아니에요.</p><p><b>화면</b> 계단에서 난감한 표정</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 1:1 안내</p></div>
+      <p class="reel-title">근육통이 없으면<span class="hl">효과도 없나요?</span></p>
+      <p class="reel-sub">강도 올리기 전에<br>컨디션부터 볼게요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 4 · 16~26초</strong><p><b>대사</b> 강도를 올리기 전에 자세와 컨디션부터 볼게요.</p><p><b>화면</b> 1:1 안내 음성 그대로</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 노트에 적는 손</p></div>
+      <p class="reel-title">근육통이 없으면<span class="hl">효과도 없나요?</span></p>
+      <p class="reel-sub">지난주에 몇 번<br>했는지 기억나요?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 5 · 26~35초</strong><p><b>대사</b> 지난주에 어떻게, 몇 번 했는지 기억나세요? 안 나면 적어두세요.</p><p><b>화면</b> 노트에 적는 손</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 리포트 같이 보기</p></div>
+      <p class="reel-title">근육통이 없으면<span class="hl">효과도 없나요?</span></p>
+      <p class="reel-sub">내 성향을 알면<br>맞는 속도가 보여요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 6 · 35~41초</strong><p><b>대사</b> 맞는 강도랑 속도는 사람마다 달라요. 내 성향을 알면 그게 보여요.</p><p><b>화면</b> WIM I-S 리포트 같이 보기</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 휴대폰으로 자세 촬영</p></div>
+      <p class="reel-title">근육통이 없으면<span class="hl">효과도 없나요?</span></p>
+      <p class="reel-sub">나한테 맞는 강도<br>같이 찾아요</p><div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption class="cut-info"><strong>컷 7 · 41~45초</strong><p><b>대사</b> 많이 아프거나 며칠 가면 참지 마시고요. 나한테 맞는 강도, 같이 찾아요.</p><p><b>화면</b> 휴대폰으로 자세 찍어주기</p></figcaption>
+  </figure></div></article><article class="d-card reels" id="r0127" data-flag="1"><header class="d-head"><p class="d-date">1/27(수) · 릴스</p><span class="d-badge">게시 전 확인 3</span><h3 class="d-title">탄수화물은 끊어야 할까</h3><p class="d-meta">릴스 (9:16) · 영양 매니저 편 · B형 대화형 · 약 47초 · 엔딩: 상담에서 내 유형부터 확인</p></header><ul class="d-checks"><li>확인 필요 · 영양 매니저 이름(운영안 ‘○○○’)</li><li>확인 필요 · 고객 질문 목소리 담당(연출 표시 방식)</li><li>확인 필요 · 간식 컷의 상표 가림, ‘분석지’ 개인정보 가림</li></ul><div class="d-strip" tabindex="0">
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 밀어둔 밥공기</p></div>
+      <p class="reel-title">다이어트하면<span class="hl">밥부터 끊나요?</span></p>
+      <p class="reel-sub">Q. 매니저님, 저<br>오늘부터 밥 끊어요</p><p class="reel-name">영양 매니저</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 1 · 0~3초</strong><p><b>대사</b> (고객 질문 목소리) 매니저님, 저 오늘부터 밥 끊으려고요.</p><p><b>화면</b> 밥공기 밀어두고 듣기. 상단 제목, 하단 직함</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 간식 서랍 여는 손</p></div>
+      <p class="reel-title">다이어트하면<span class="hl">밥부터 끊나요?</span></p>
+      <p class="reel-sub">잠깐만요, 오후에<br>간식이 당길 수 있어요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 2 · 3~8초</strong><p><b>대사</b> 잠깐만요. 그러면 오후에 간식이 당길 수 있어요.</p><p><b>화면</b> 간식 서랍 여는 손</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 책상 위 과자</p></div>
+      <p class="reel-title">다이어트하면<span class="hl">밥부터 끊나요?</span></p>
+      <p class="reel-sub">자꾸 단 게<br>당기지 않아요?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 3 · 8~18초</strong><p><b>대사</b> 점심 먹고 나서 자꾸 단 게 당기지 않아요?</p><p><b>화면</b> 책상에서 과자 집는 직장인</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 편의점 간식</p></div>
+      <p class="reel-title">다이어트하면<span class="hl">밥부터 끊나요?</span></p>
+      <p class="reel-sub">밥은 줄였는데<br>간식은요?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 4 · 18~28초</strong><p><b>대사</b> 밥은 반으로 줄였는데, 간식 봉지는 늘지 않았고요?</p><p><b>화면</b> 편의점 간식 컷(상표 없음)</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 라운지 소파</p></div>
+      <p class="reel-title">다이어트하면<span class="hl">밥부터 끊나요?</span></p>
+      <p class="reel-sub">오후에 기운은<br>괜찮으세요?</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 5 · 28~37초</strong><p><b>대사</b> 요즘 오후에 기운이 없지는 않으세요?</p><p><b>화면</b> 라운지 소파에 지쳐 앉은 컷</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 식판과 분석지</p></div>
+      <p class="reel-title">다이어트하면<span class="hl">밥부터 끊나요?</span></p>
+      <p class="reel-sub">내 생활부터 보고<br>양과 종류를 정해요</p>
+    </div>
+    <figcaption class="cut-info"><strong>컷 6 · 37~43초</strong><p><b>대사</b> 밥 양은 사람마다 달라요. 내 생활부터 보고 양이랑 종류를 정해요.</p><p><b>화면</b> 식판 옆에서 분석지 같이 보기</p></figcaption>
+  </figure>
+  <figure class="cut">
+    <div class="frame frame--916">
+      <div class="reel-scene"><p class="photo-note">[영상] 턱 괴고 기다리기</p></div>
+      <p class="reel-title">다이어트하면<span class="hl">밥부터 끊나요?</span></p>
+      <p class="reel-sub">내 유형부터<br>확인해 보세요</p><div class="logo"><b>WIM Center</b><small>Diet &amp; Longevity</small></div>
+    </div>
+    <figcaption class="cut-info"><strong>컷 7 · 43~47초</strong><p><b>대사</b> 나는 왜 밥부터 끊었을까요? 상담에서 내 유형부터 확인해요.</p><p><b>화면</b> 턱 괴고 대답 기다리기</p></figcaption>
+  </figure></div></article></div></section><section class="d-sec d-sec-th"><p class="d-note">스레드 12건 · 날짜순 · 문안은 운영안 그대로예요.</p><div class="d-grid"><article class="d-card threads" id="t0104" data-flag="1"><header class="d-head"><p class="d-date">1/4(월) · 스레드</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">새해 감량 목표 3가지</h3><p class="d-meta">스레드 · 반응 유도: 올해 감량 목표 댓글</p></header><ul class="d-checks"><li>확인 필요 · ‘3일 만에 끊기는 목표의 공통점은 혼자’는 단정형 — 근거가 없으면 ‘혼자일 때가 많아요’로 완화 검토</li></ul><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/4(월)</div></div>
+      <p>새해 감량 목표, 체중 숫자부터 정하셨나요? 🙋 3일 만에 끊기는 목표의 공통점은 ‘혼자’예요. 숫자 말고 이번 주 루틴 하나만 먼저 정해봐요. 다들 올해 목표 뭐예요?</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0106" data-flag="0"><header class="d-head"><p class="d-date">1/6(수) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">검진표</h3><p class="d-meta">스레드 · 반응 유도: 제일 먼저 보는 칸</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/6(수)</div></div>
+      <p>요즘 롱제비티 얘기 많죠. 오래 가는 몸은 체중보다 허리둘레·혈당·혈압 같은 숫자에서 시작해요. 이번 검진표, 체중 칸만 보고 덮지 말고 작년 결과랑 나란히 놓아보세요.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0108" data-flag="1"><header class="d-head"><p class="d-date">1/8(금) · 스레드</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">돌아온 식욕</h3><p class="d-meta">스레드 · 반응 유도: 어제 취침 시간</p></header><ul class="d-checks"><li>확인 필요 · 1/8 소재는 게시 전 의료 광고 표현 검토(운영안 지정)</li></ul><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/8(금)</div></div>
+      <p>감량보다 어려운 게 유지예요. 식욕이 돌아온 날엔 굶기 전에 어제 몇 시에 잤는지부터 적어봐요. 식사·근력·수면을 같이 봐야 해요.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0111" data-flag="0"><header class="d-head"><p class="d-date">1/11(월) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">점심 굶은 날 밤</h3><p class="d-meta">스레드 · 반응 유도: 야식 메뉴 고백</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/11(월)</div></div>
+      <p>요즘은 ‘덜 먹기’보다 ‘제대로 먹기’ 얘기가 많아요. 점심 대충 넘긴 날 밤 10시에 배달앱 켜본 사람? 의지 탓하기 전에 점심에 단백질이 있었는지 먼저 봐요.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0113" data-flag="0"><header class="d-head"><p class="d-date">1/13(수) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">체성분</h3><p class="d-meta">스레드 · 반응 유도: 핏이 달라진 옷</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/13(수)</div></div>
+      <p>새해에 빼야 할 건 몸무게가 아니라 체지방일 수 있어요. 몸무게는 그대로인데 바지 핏이 달라졌다면 체성분을 볼 타이밍. 같은 시간대, 같은 조건으로 재야 비교가 돼요.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0115" data-flag="0"><header class="d-head"><p class="d-date">1/15(금) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">쉐이크 타이밍</h3><p class="d-meta">스레드 · 반응 유도: 먹는 시간 댓글</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/15(금)</div></div>
+      <p>단백질 챙기는 분들 많아졌죠. 쉐이크는 식사 대신인지, 식사에 더하는 건지부터 정해요. 아침 거른 날과 저녁 먹은 뒤는 다른 이야기예요. 언제 드세요?</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0118" data-flag="0"><header class="d-head"><p class="d-date">1/18(월) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">땀과 체지방</h3><p class="d-meta">스레드 · 반응 유도: 나도 그랬다 댓글</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/18(월)</div></div>
+      <p>사우나 하고 500g 빠졌다고 좋아한 적 있죠. 대부분은 수분이에요. 요즘 회복의 키워드는 ‘땀 빼기’보다 ‘쉬는 시간’. 나오면 물부터.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0120" data-flag="0"><header class="d-head"><p class="d-date">1/20(수) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">혼자 쉬는 30분</h3><p class="d-meta">스레드 · 반응 유도: 나의 30분</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/20(수)</div></div>
+      <p>천천히 쉬기가 요즘 웰니스 키워드예요. 퇴근하고 아무도 나를 안 부르는 30분이 생기면 뭐 할래요? 저희는 가만히 누워 있기에 한 표.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0122" data-flag="1"><header class="d-head"><p class="d-date">1/22(금) · 스레드</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">크라이오 첫 이용</h3><p class="d-meta">스레드 · 반응 유도: 궁금한 점 댓글</p></header><ul class="d-checks"><li>확인 필요 · 크라이오 챔버 운영 여부와 이용 제한 안내 문구</li></ul><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/22(금)</div></div>
+      <p>콜드 웰니스 궁금하셨죠. 영하의 챔버, 뭘 입고 들어갈지는 센터에서 안내해드려요. 이용이 어려운 경우도 있으니 건강 상태는 꼭 알려주세요.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0125" data-flag="0"><header class="d-head"><p class="d-date">1/25(월) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">요요 점검</h3><p class="d-meta">스레드 · 반응 유도: 개수 댓글</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/25(월)</div></div>
+      <p>감량 유지의 핵심은 체중계가 아니라 생활이에요. 끼니 거르기, 늦은 취침, 주말 몰아먹기. 이번 주에 몇 개였어요?</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0127" data-flag="0"><header class="d-head"><p class="d-date">1/27(수) · 스레드</p><span class="d-badge d-badge--none">개별 확인 항목 없음</span><h3 class="d-title">탄수화물 끊기</h3><p class="d-meta">스레드 · 반응 유도: 며칠 버텼는지 댓글</p></header><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/27(수)</div></div>
+      <p>밥부터 끊는 감량, 해본 적 있어요? 오래 가는 감량은 ‘끊기’보다 ‘조절’이에요. 끊기 전에 양과 종류부터 바꿔도 돼요. 며칠 버텼는지 알려주세요.</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article><article class="d-card threads" id="t0129" data-flag="1"><header class="d-head"><p class="d-date">1/29(금) · 스레드</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">1/31 등록 마감</h3><p class="d-meta">스레드 · 반응 유도: 프로필 링크 상담</p></header><ul class="d-checks"><li>확인 필요 · 마감일·혜택 조건과 프로필 링크 페이지 내용 일치 확인</li></ul><article class="post">
+      <div class="post-head"><span class="avatar">WIM</span><div><b>wim_center</b>1/29(금)</div></div>
+      <p>1월의 감량 결심을 3개월로 이어가고 싶다면 1/31이 등록 마감이에요. 12·18·24주 중 일정에 맞는 건 상담에서 같이 정해요. 혜택 조건은 프로필 링크에서!</p>
+      <div class="th-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.4A8.500 8.500 0 1 1 21 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v2M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg></div>
+    </article></article></div></section><section class="d-sec d-sec-blog"><p class="d-note">블로그 4건 · 날짜순 · 제목·키워드는 운영안, 본문은 초안이에요.</p><div class="d-grid"><article class="d-card bcx" id="b0105" data-flag="1"><header class="d-head"><p class="d-date">1/5(화) · 블로그</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">직장인건강검진 결과표, 체중 말고 함께 볼 항목</h3><p class="d-meta">네이버 블로그 · 초안</p></header><ul class="d-checks"><li>확인 필요 · 항목 설명의 의료 검수</li></ul><article class="post">
+      <span class="channel">네이버 블로그</span> <span class="draft">초안</span>
+      <h2>직장인건강검진 결과표, 체중 말고 함께 볼 항목</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/5(화)</div></div>
+      <p>안녕하세요, 윔센터예요. 검진 결과표를 받으면 체중 칸만 보고 덮게 되진 않으세요? 이번엔 옆 칸도 같이 봐요.</p><h3>함께 볼 세 줄</h3><ul><li>허리둘레</li><li>공복혈당·혈압</li><li>중성지방·HDL 콜레스테롤</li></ul><h3>작년 결과와 나란히 놓기</h3><p>한 번의 숫자보다 달라진 흐름이 눈에 잘 들어와요. 바뀐 칸에 표시해 두세요.</p><h3>해석은 의료진과</h3><p>※ 수치 해석과 진단은 의료진의 몫이에요. 걱정되는 항목은 병원에서 상담해 주세요.</p><p>생활 관리가 궁금하다면 결과표를 가지고 윔센터 상담에 오세요.</p>
+      <p class="post-foot">검색 키워드: 직장인건강검진</p>
+    </article></article><article class="d-card bcx" id="b0112" data-flag="1"><header class="d-head"><p class="d-date">1/12(화) · 블로그</p><span class="d-badge">게시 전 확인 2</span><h3 class="d-title">단백질쉐이크 고르는 법, 성분표에서 볼 4가지</h3><p class="d-meta">네이버 블로그 · 초안</p></header><ul class="d-checks"><li>확인 필요 · ‘볼 4가지’ 중 ‘1회 제공량’은 초안에서 더한 항목(운영안 1/15 카드는 단백질·당류·열량 3가지)</li><li>확인 필요 · 특정 제품 추천·판매와 연결할지</li></ul><article class="post">
+      <span class="channel">네이버 블로그</span> <span class="draft">초안</span>
+      <h2>단백질쉐이크 고르는 법, 성분표에서 볼 4가지</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/12(화)</div></div>
+      <p>안녕하세요, 윔센터예요. 쉐이크를 고를 때 앞면 문구보다 뒷면 성분표를 먼저 봐요.</p><h3>① 1회 제공량</h3><p>숫자를 비교하려면 기준량부터 맞춰야 해요.</p><h3>② 단백질</h3><p>한 번 먹는 양에 얼마나 들었는지 확인해요.</p><h3>③ 당류</h3><p>달게 느껴지는 제품일수록 한 번 더 봐요.</p><h3>④ 열량</h3><p>식사 대신인지, 식사에 더하는 건지에 따라 보는 눈이 달라져요.</p><h3>고르기 전에 정할 것</h3><p>이 한 잔이 ‘식사’인지 ‘보충’인지 먼저 정해요. 지병이 있거나 식사를 제한 중이라면 의료진과 상의해 주세요.</p>
+      <p class="post-foot">검색 키워드: 단백질쉐이크</p>
+    </article></article><article class="d-card bcx" id="b0119" data-flag="1"><header class="d-head"><p class="d-date">1/19(화) · 블로그</p><span class="d-badge">게시 전 확인 3</span><h3 class="d-title">강남 1인사우나, 예약 전에 확인할 것</h3><p class="d-meta">네이버 블로그 · 초안</p></header><ul class="d-checks"><li>확인 필요 · ‘1인’(단독 이용) 사우나가 맞는지, 위치·운영 시간 최신 정보</li><li>확인 필요 · 블로그에서 쓸 예약 링크 주소(초안의 ‘프로필 링크’를 바꿔야 함)</li><li><b>검수 추가</b> · 이용 제한 대상(심혈관 질환·고혈압·임신)이 센터 실제 기준과 맞는지, 빠진 대상은 없는지 확인</li></ul><article class="post">
+      <span class="channel">네이버 블로그</span> <span class="draft">초안</span>
+      <h2>강남 1인사우나, 예약 전에 확인할 것</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/19(화)</div></div>
+      <p>안녕하세요, 윔센터예요. 조용히 쉬고 싶어 1인 사우나를 찾는다면 예약 전에 이것부터 확인해요.</p><h3>건강 상태</h3><p>※ 심혈관 질환·고혈압·임신 중이라면 이용 전에 꼭 알려주세요.</p><h3>이용 목적</h3><p>사우나 뒤에 줄어든 무게는 대부분 수분이라 물을 마시면 돌아와요. 감량보다 ‘쉬는 시간’으로 생각해 주세요. 나온 뒤엔 물부터.</p><h3>위치와 시간</h3><p>강남역 10번 출구 도보 3분<br>평일 10–22시 · 주말 10–16시</p><h3>예약</h3><p>복장과 준비물은 센터 안내를 확인하고, 예약은 프로필 링크에서 해주세요.</p>
+      <p class="post-foot">검색 키워드: 1인사우나</p>
+    </article></article><article class="d-card bcx" id="b0126" data-flag="1"><header class="d-head"><p class="d-date">1/26(화) · 블로그</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">요요가 반복될 때 점검할 생활 습관</h3><p class="d-meta">네이버 블로그 · 초안</p></header><ul class="d-checks"><li><b>검수 추가</b> · ‘혼자 하면 3일, 매니저와는 3개월’은 기간·효과를 암시하는 비교 문구 — 광고 심의 관점 확인</li></ul><article class="post">
+      <span class="channel">네이버 블로그</span> <span class="draft">초안</span>
+      <h2>요요가 반복될 때 점검할 생활 습관</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/26(화)</div></div>
+      <p>안녕하세요, 윔센터예요. 요요가 반복되면 의지부터 탓하기 쉬워요. 그 전에 생활을 먼저 돌아봐요.</p><h3>다섯 가지 점검</h3><ul><li>끼니를 자주 거른다</li><li>잠드는 시간이 늦어졌다</li><li>주말에 몰아 먹는다</li><li>운동 약속을 미룬다</li><li>체중 재기를 피한다</li></ul><h3>하나만 먼저 바꾸기</h3><p>해당되는 것이 여러 개여도 한꺼번에 바꾸지 않아도 돼요. 이번 주에 지킬 것 하나를 정해요.</p><h3>혼자 어렵다면</h3><p>※ 급격한 체중 변화가 있거나 약을 복용 중이라면 의료진과 상의해 주세요.</p><p>혼자 하면 3일, 매니저와는 3개월. 윔센터 상담에서 생활패턴부터 같이 봐요.</p>
+      <p class="post-foot">검색 키워드: 요요</p>
+    </article></article></div></section><section class="d-sec d-sec-cafe"><p class="d-note">카페 4건 · 날짜순 · 카페명·주제는 운영안, 제목·본문은 초안이에요.</p><div class="d-grid"><article class="d-card bcx" id="f0105" data-flag="1"><header class="d-head"><p class="d-date">1/5(화) · 카페</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">검진표 받으면 어느 칸부터 보세요?</h3><p class="d-meta">네이버 카페 · 강남3구맘 · 초안</p></header><ul class="d-checks"><li>확인 필요 · 4개 카페 모두: 업체 계정 게시 허용 여부, 지정 게시판, 제휴·광고 표시 규정</li></ul><article class="post">
+      <span class="channel">네이버 카페 · 강남3구맘</span> <span class="draft">초안</span>
+      <h2>검진표 받으면 어느 칸부터 보세요?</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/5(화)</div></div>
+      <p>안녕하세요, 강남역 근처 윔센터예요. (업체 글이에요)</p><p>연말에 받은 검진표, 체중만 보고 넣어두신 분 계세요? 허리둘레, 공복혈당·혈압, 중성지방·HDL도 작년 결과랑 나란히 놓고 보면 달라진 게 눈에 들어와요.</p><p>수치 해석은 병원에서 확인하시고요. 다들 제일 먼저 보는 칸이 어디예요?</p>
+      <p class="post-foot">주제: 검진표 · 댓글로 이야기 나눠요</p>
+    </article></article><article class="d-card bcx" id="f0112" data-flag="1"><header class="d-head"><p class="d-date">1/12(화) · 카페</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">점심 대충 먹은 날, 밤에 더 당기지 않으세요?</h3><p class="d-meta">네이버 카페 · 강남 VS 목동 · 초안</p></header><ul class="d-checks"><li>확인 필요 · 4개 카페 모두: 업체 계정 게시 허용 여부, 지정 게시판, 제휴·광고 표시 규정</li></ul><article class="post">
+      <span class="channel">네이버 카페 · 강남 VS 목동</span> <span class="draft">초안</span>
+      <h2>점심 대충 먹은 날, 밤에 더 당기지 않으세요?</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/12(화)</div></div>
+      <p>안녕하세요, 윔센터예요. (업체 글이에요)</p><p>아침엔 커피 한 잔, 점심은 바빠서 넘기고, 밤 10시에 배달 앱. 이런 날 있으시죠?</p><p>의지만 탓하기보다 낮에 끼니가 비지 않았는지, 점심에 단백질이 있었는지부터 살펴보면 좋아요. 여러분은 야식 생각날 때 어떻게 하세요?</p>
+      <p class="post-foot">주제: 점심과 야식 · 댓글로 이야기 나눠요</p>
+    </article></article><article class="d-card bcx" id="f0119" data-flag="1"><header class="d-head"><p class="d-date">1/19(화) · 카페</p><span class="d-badge">게시 전 확인 2</span><h3 class="d-title">사우나 다녀오면 빠진 500g, 지방일까요?</h3><p class="d-meta">네이버 카페 · 반포맘 · 초안</p></header><ul class="d-checks"><li>확인 필요 · 4개 카페 모두: 업체 계정 게시 허용 여부, 지정 게시판, 제휴·광고 표시 규정</li><li><b>검수 추가</b> · 이용 제한 대상(심혈관 질환·고혈압·임신)이 센터 실제 기준과 맞는지, 빠진 대상은 없는지 확인</li></ul><article class="post">
+      <span class="channel">네이버 카페 · 반포맘</span> <span class="draft">초안</span>
+      <h2>사우나 다녀오면 빠진 500g, 지방일까요?</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/19(화)</div></div>
+      <p>안녕하세요, 윔센터예요. (업체 글이에요)</p><p>사우나 뒤에 체중계 숫자가 줄면 기분 좋죠. 그런데 대부분은 수분이라 물을 마시면 돌아와요. 그래서 저희는 사우나를 감량보다 ‘쉬는 시간’으로 안내해요.</p><p>※ 심혈관 질환·고혈압·임신 중이라면 이용 전에 꼭 확인하세요.</p><p>여러분은 쉬고 싶을 때 뭐 하세요?</p>
+      <p class="post-foot">주제: 사우나와 체중 · 댓글로 이야기 나눠요</p>
+    </article></article><article class="d-card bcx" id="f0126" data-flag="1"><header class="d-head"><p class="d-date">1/26(화) · 카페</p><span class="d-badge">게시 전 확인 1</span><h3 class="d-title">요요 오기 전 신호, 몇 개 해당되세요?</h3><p class="d-meta">네이버 카페 · 여우야 · 초안</p></header><ul class="d-checks"><li>확인 필요 · 4개 카페 모두: 업체 계정 게시 허용 여부, 지정 게시판, 제휴·광고 표시 규정</li></ul><article class="post">
+      <span class="channel">네이버 카페 · 여우야</span> <span class="draft">초안</span>
+      <h2>요요 오기 전 신호, 몇 개 해당되세요?</h2>
+      <div class="post-head"><span class="avatar">WIM</span><div><b>윔센터</b>1/26(화)</div></div>
+      <p>안녕하세요, 윔센터예요. (업체 글이에요)</p><p>체중계보다 생활에서 먼저 보이는 것들이에요.</p><ul><li>끼니를 자주 거른다</li><li>잠드는 시간이 늦어졌다</li><li>주말에 몰아 먹는다</li><li>운동 약속을 미룬다</li><li>체중 재기를 피한다</li></ul><p>몇 개였는지 댓글에 숫자만 남겨주셔도 돼요.</p>
+      <p class="post-foot">주제: 요요 신호 · 댓글로 이야기 나눠요</p>
+    </article></article></div></section></main>
+</div>
+<script>
+var r=document.querySelector('.d-root');
+function safeSync(){document.querySelectorAll('.frame--916').forEach(function(f){f.classList.toggle('safe-guide',r.dataset.safe==='1')})}
+function setTab(t){r.dataset.tab=t;window.scrollTo(0,0)}
+function flip(k){r.dataset[k]=r.dataset[k]==='1'?'0':'1';safeSync()}
+function jump(id){var m={c:'car',r:'reel',t:'th',b:'blog',f:'cafe'};r.dataset.tab=m[id[0]];document.getElementById(id).scrollIntoView()}
+</script>
+</body>
+</html>
